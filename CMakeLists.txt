@@ -1,0 +1,19 @@
+cmake_minimum_required(VERSION 3.14)
+project(mnist-fann CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(FANN REQUIRED IMPORTED_TARGET fann)
+
+add_library(mnist STATIC src/mnist.cpp)
+target_include_directories(mnist PUBLIC src)
+target_link_libraries(mnist PUBLIC PkgConfig::FANN)
+target_compile_options(mnist PUBLIC -Wall -Wextra)
+
+add_executable(mnist_train src/train.cpp)
+target_link_libraries(mnist_train PRIVATE mnist)

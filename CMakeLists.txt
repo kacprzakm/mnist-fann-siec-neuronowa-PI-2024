@@ -17,3 +17,7 @@ target_compile_options(mnist PUBLIC -Wall -Wextra)
 
 add_executable(mnist_train src/train.cpp)
 target_link_libraries(mnist_train PRIVATE mnist)
+
+add_executable(mnist_predict src/predict.cpp)
+target_include_directories(mnist_predict SYSTEM PRIVATE third_party)
+target_link_libraries(mnist_predict PRIVATE mnist)

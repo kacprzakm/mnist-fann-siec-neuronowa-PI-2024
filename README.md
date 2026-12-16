@@ -22,4 +22,4 @@ first 100 test images, number in the corner = prediction, red = wrong (real labe
 1 8 6 8 4 9 4 5 8     0 0 0 0 0 6 2 0 0     0 0 5 1 0 0 0 0 0
 ```
 
-projekt realizowany w ramach przedmiotu podstawy informatyki 2024/2025
+projekt realizowany w ramach przedmiotu podstawy informatyki 2024/2025 ITE
